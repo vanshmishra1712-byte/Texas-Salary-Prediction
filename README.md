@@ -1,203 +1,180 @@
-{
- "cells": [
-  {
-   "cell_type": "markdown",
-   "id": "e7072c1d-7877-448c-816f-174f974ed467",
-   "metadata": {},
-   "source": [
-    "# Texas State Employee Salary Prediction\n",
-    "\n",
-    "## 📌 Project Overview\n",
-    "This project focuses on predicting the **annual salary of Texas state employees** using machine learning techniques.  \n",
-    "The goal is to build a **robust, leakage-free, and well-generalized regression model** by applying proper data preprocessing, feature engineering, model comparison, and hyperparameter tuning.\n",
-    "\n",
-    "The project demonstrates an **end-to-end machine learning workflow**, following industry best practices.\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## 🎯 Problem Statement\n",
-    "Given employee-related attributes such as agency information, job classification, employment status, and working hours, the objective is to **predict the ANNUAL salary** of an employee.\n",
-    "\n",
-    "This is a **supervised regression problem** where the target variable is continuous.\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## 📂 Dataset Description\n",
-    "The dataset contains information about **Texas state employees**, including:\n",
-    "\n",
-    "- Agency Code and Agency Name  \n",
-    "- Class Title and Class Code  \n",
-    "- Employment status (full-time, part-time, temporary, etc.)  \n",
-    "- Work hours per week (`HRS PER WK`)  \n",
-    "- Hourly rate (`HRLY RATE`)  \n",
-    "- Monthly salary (`MONTHLY`)  \n",
-    "\n",
-    "### 🎯 Target Variable\n",
-    "- **ANNUAL** – Annual salary of the employee\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## 🧹 Data Preprocessing\n",
-    "To ensure model reliability and avoid data leakage, several preprocessing steps were applied.\n",
-    "\n",
-    "### 🔹 Columns Dropped\n",
-    "The following columns were removed before modeling:\n",
-    "\n",
-    "- `AGENCY`, `CLASS CODE` – Redundant identifiers  \n",
-    "- `GENDER`, `ETHNICITY` – Sensitive attributes (ethical considerations)  \n",
-    "- `EMPLOY DATE`, `employ_year` – Used only for feature derivation  \n",
-    "- `HRLY RATE`, `MONTHLY` – Salary-derived columns (target leakage)  \n",
-    "- `ANNUAL` – Target variable (separated from features)\n",
-    "\n",
-    "---\n",
-    "\n",
-    "### 🔹 Handling Invalid & Missing Values\n",
-    "- Invalid values in `HRS PER WK` (≤ 0) were treated as missing\n",
-    "- Appropriate cleaning was applied to maintain data consistency\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## ⚙️ Feature Engineering\n",
-    "\n",
-    "### 🔹 Target Encoding\n",
-    "High-cardinality categorical variables were target encoded:\n",
-    "\n",
-    "- `AGENCY NAME`\n",
-    "- `CLASS TITLE`\n",
-    "\n",
-    "Target encoding was performed **after train–test split** using only training data to prevent leakage.\n",
-    "\n",
-    "---\n",
-    "\n",
-    "### 🔹 Employment Status Encoding\n",
-    "The `STATUS` column was **one-hot encoded** to represent employment types such as:\n",
-    "- Full-time / Part-time  \n",
-    "- Regular / Temporary  \n",
-    "- Classified / Unclassified / Exempt  \n",
-    "\n",
-    "---\n",
-    "\n",
-    "### 🔹 Numerical Features\n",
-    "- `HRS PER WK` was retained as a numerical feature due to meaningful variance around the standard 40-hour work week.\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## 🔀 Train–Test Split\n",
-    "- Data was split into **80% training** and **20% testing**\n",
-    "- All target-based transformations were fitted **only on training data**\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## 📊 Model Building & Evaluation\n",
-    "Multiple models were trained and evaluated using **R² score** and **RMSE**.\n",
-    "\n",
-    "### 🔹 Linear Regression (Baseline)\n",
-    "- Feature scaling applied using `StandardScaler`\n",
-    "- **Test R² ≈ 0.84**\n",
-    "- Served as a strong and interpretable baseline model\n",
-    "\n",
-    "---\n",
-    "\n",
-    "### 🔹 Random Forest Regressor\n",
-    "- Captured non-linear relationships\n",
-    "- **Test R² ≈ 0.88**\n",
-    "- Showed improvement over linear regression with controlled overfitting\n",
-    "\n",
-    "---\n",
-    "\n",
-    "### 🔹 Gradient Boosting Regressor\n",
-    "- Best-performing sklearn model\n",
-    "- **Test R² ≈ 0.89**\n",
-    "- Selected for hyperparameter tuning\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## 🔍 Hyperparameter Tuning\n",
-    "Hyperparameter tuning was performed on the Gradient Boosting model using **RandomizedSearchCV**:\n",
-    "\n",
-    "- `n_iter = 30`\n",
-    "- `cv = 3`\n",
-    "- Optimization metric: **R²**\n",
-    "\n",
-    "### 🔹 Result\n",
-    "- Tuned model achieved an additional **~0.69% improvement in R²**\n",
-    "- Demonstrated improved bias–variance tradeoff and generalization\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## 🏆 Final Model Selection\n",
-    "The **tuned Gradient Boosting Regressor** was selected as the final model due to:\n",
-    "\n",
-    "- High predictive accuracy  \n",
-    "- Strong generalization performance  \n",
-    "- Stable bias–variance balance  \n",
-    "\n",
-    "---\n",
-    "\n",
-    "## 📈 Model Performance Summary\n",
-    "\n",
-    "| Model | Test R² |\n",
-    "|------|--------|\n",
-    "| Linear Regression | ~0.84 |\n",
-    "| Random Forest | ~0.88 |\n",
-    "| Gradient Boosting (Base) | ~0.89 |\n",
-    "| Gradient Boosting (Tuned) | **~0.895+** |\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## 🧠 Key Takeaways\n",
-    "- Proper handling of **data leakage** significantly improved model reliability\n",
-    "- Feature engineering played a critical role in performance gains\n",
-    "- Tree-based models effectively captured non-linear salary patterns\n",
-    "- Hyperparameter tuning provided measurable improvements even at high performance levels\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## 🛠️ Tools & Technologies Used\n",
-    "- Python  \n",
-    "- Pandas, NumPy  \n",
-    "- Scikit-learn  \n",
-    "- Gradient Boosting Regressor  \n",
-    "- Matplotlib / Seaborn  \n",
-    "\n",
-    "---\n",
-    "\n",
-    "## 📌 Conclusion\n",
-    "This project demonstrates a complete and well-structured machine learning pipeline for salary prediction, emphasizing best practices in preprocessing, ethical feature handling, model evaluation, and optimization. The final model delivers strong predictive performance and is suitable for real-world applications.\n",
-    "\n",
-    "---\n",
-    "\n",
-    "**Author:** Vansh Mishra\n"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": null,
-   "id": "20f460ac-0490-4306-b7ad-f7f6c99f5e18",
-   "metadata": {},
-   "outputs": [],
-   "source": []
-  }
- ],
- "metadata": {
-  "kernelspec": {
-   "display_name": "Python 3 (ipykernel)",
-   "language": "python",
-   "name": "python3"
-  },
-  "language_info": {
-   "codemirror_mode": {
-    "name": "ipython",
-    "version": 3
-   },
-   "file_extension": ".py",
-   "mimetype": "text/x-python",
-   "name": "python",
-   "nbconvert_exporter": "python",
-   "pygments_lexer": "ipython3",
-   "version": "3.13.5"
-  }
- },
- "nbformat": 4,
- "nbformat_minor": 5
-}
+# Texas State Employee Salary Prediction
+
+## 📌 Project Overview
+This project focuses on predicting the **annual salary of Texas state employees** using machine learning techniques.  
+The goal is to build a **robust, leakage-free, and well-generalized regression model** by applying proper data preprocessing, feature engineering, model comparison, and hyperparameter tuning.
+
+The project demonstrates an **end-to-end machine learning workflow**, following industry best practices.
+
+---
+
+## 🎯 Problem Statement
+Given employee-related attributes such as agency information, job classification, employment status, and working hours, the objective is to **predict the ANNUAL salary** of an employee.
+
+This is a **supervised regression problem** where the target variable is continuous.
+
+---
+
+## 📂 Dataset Description
+The dataset contains information about **Texas state employees**, including:
+
+- Agency Code and Agency Name  
+- Class Title and Class Code  
+- Employment status (full-time, part-time, temporary, etc.)  
+- Work hours per week (`HRS PER WK`)  
+- Hourly rate (`HRLY RATE`)  
+- Monthly salary (`MONTHLY`)  
+
+### 🎯 Target Variable
+- **ANNUAL** – Annual salary of the employee
+
+---
+
+## 🧹 Data Preprocessing
+To ensure model reliability and avoid data leakage, several preprocessing steps were applied.
+
+### 🔹 Columns Dropped
+The following columns were removed before modeling:
+
+- `AGENCY`, `CLASS CODE` – Redundant identifiers  
+- `GENDER`, `ETHNICITY` – Sensitive attributes (ethical considerations)  
+- `EMPLOY DATE`, `employ_year` – Used only for feature derivation  
+- `HRLY RATE`, `MONTHLY` – Salary-derived columns (target leakage)  
+- `ANNUAL` – Target variable (separated from features)
+
+---
+
+### 🔹 Handling Invalid & Missing Values
+- Invalid values in `HRS PER WK` (≤ 0) were treated as missing
+- Appropriate cleaning was applied to maintain data consistency
+
+---
+
+## ⚙️ Feature Engineering
+
+### 🔹 Target Encoding
+High-cardinality categorical variables were target encoded:
+
+- `AGENCY NAME`
+- `CLASS TITLE`
+
+Target encoding was performed **after train–test split** using only training data to prevent leakage.
+
+---
+
+### 🔹 Employment Status Encoding
+The `STATUS` column was **one-hot encoded** to represent employment types such as:
+- Full-time / Part-time  
+- Regular / Temporary  
+- Classified / Unclassified / Exempt  
+
+---
+
+### 🔹 Numerical Features
+- `HRS PER WK` was retained as a numerical feature due to meaningful variance around the standard 40-hour work week.
+
+---
+
+## 🔀 Train–Test Split
+- Data was split into **80% training** and **20% testing**
+- All target-based transformations were fitted **only on training data**
+
+---
+
+## 📊 Model Building & Evaluation
+Multiple models were trained and evaluated using **R² score** and **RMSE**.
+
+### 🔹 Linear Regression (Baseline)
+- Feature scaling applied using `StandardScaler`
+- **Test R² ≈ 0.84**
+- Served as a strong and interpretable baseline model
+
+---
+
+### 🔹 Random Forest Regressor
+- Captured non-linear relationships
+- **Test R² ≈ 0.88**
+- Showed improvement over linear regression with controlled overfitting
+
+---
+
+### 🔹 Gradient Boosting Regressor
+- Best-performing sklearn model
+- **Test R² ≈ 0.89**
+- Selected for hyperparameter tuning
+
+---
+
+## 🔍 Hyperparameter Tuning
+Hyperparameter tuning was performed on the Gradient Boosting model using **RandomizedSearchCV**:
+
+- `n_iter = 30`
+- `cv = 3`
+- Optimization metric: **R²**
+
+### 🔹 Result
+- Tuned model achieved an additional **~0.69% improvement in R²**
+- Demonstrated improved bias–variance tradeoff and generalization
+
+---
+
+## 🚀 Advanced Model: XGBoost
+- XGBoost was evaluated as an advanced tree-based model
+- Leveraged regularization and efficient boosting
+- Achieved **comparable or slightly better performance** than Gradient Boosting
+- Used to validate robustness of the modeling approach
+
+---
+
+## 🏆 Final Model Selection
+The **tuned Gradient Boosting Regressor** was selected as the final model due to:
+
+- High predictive accuracy  
+- Strong generalization performance  
+- Stable bias–variance balance  
+
+---
+
+## 📈 Model Performance Summary
+
+| Model | Test R² |
+|------|--------|
+| Linear Regression | ~0.84 |
+| Random Forest | ~0.88 |
+| Gradient Boosting (Base) | ~0.89 |
+| Gradient Boosting (Tuned) | **~0.895+** |
+| XGBoost | ~0.89 – 0.91 |
+
+---
+
+## 🧠 Key Takeaways
+- Proper handling of **data leakage** significantly improved model reliability
+- Feature engineering played a critical role in performance gains
+- Tree-based models effectively captured non-linear salary patterns
+- Hyperparameter tuning provided measurable improvements even at high performance levels
+
+---
+
+## 🛠️ Tools & Technologies Used
+- Python  
+- Pandas, NumPy  
+- Scikit-learn  
+- XGBoost  
+- Matplotlib / Seaborn  
+
+---
+
+## 📌 Conclusion
+This project demonstrates a complete and well-structured machine learning pipeline for salary prediction, emphasizing best practices in preprocessing, ethical feature handling, model evaluation, and optimization. The final model delivers strong predictive performance and is suitable for real-world applications.
+
+---
+
+## 📬 Future Work
+- Feature importance and SHAP analysis  
+- Cross-validation across multiple random splits  
+- Model deployment using Flask or FastAPI  
+- Fairness and bias evaluation  
+
+---
+
+**Author:** Vansh Mishra
