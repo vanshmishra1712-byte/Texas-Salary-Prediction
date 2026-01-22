@@ -118,14 +118,6 @@ Hyperparameter tuning was performed on the Gradient Boosting model using **Rando
 
 ---
 
-## 🚀 Advanced Model: XGBoost
-- XGBoost was evaluated as an advanced tree-based model
-- Leveraged regularization and efficient boosting
-- Achieved **comparable or slightly better performance** than Gradient Boosting
-- Used to validate robustness of the modeling approach
-
----
-
 ## 🏆 Final Model Selection
 The **tuned Gradient Boosting Regressor** was selected as the final model due to:
 
@@ -143,7 +135,6 @@ The **tuned Gradient Boosting Regressor** was selected as the final model due to
 | Random Forest | ~0.88 |
 | Gradient Boosting (Base) | ~0.89 |
 | Gradient Boosting (Tuned) | **~0.895+** |
-| XGBoost | ~0.89 – 0.91 |
 
 ---
 
@@ -159,21 +150,13 @@ The **tuned Gradient Boosting Regressor** was selected as the final model due to
 - Python  
 - Pandas, NumPy  
 - Scikit-learn  
-- XGBoost  
+- Gradient Boosting Regressor  
 - Matplotlib / Seaborn  
 
 ---
 
 ## 📌 Conclusion
 This project demonstrates a complete and well-structured machine learning pipeline for salary prediction, emphasizing best practices in preprocessing, ethical feature handling, model evaluation, and optimization. The final model delivers strong predictive performance and is suitable for real-world applications.
-
----
-
-## 📬 Future Work
-- Feature importance and SHAP analysis  
-- Cross-validation across multiple random splits  
-- Model deployment using Flask or FastAPI  
-- Fairness and bias evaluation  
 
 ---
 
